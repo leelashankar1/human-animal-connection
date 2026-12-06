@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leela Shankar: Designing the Human-Animal Connection, a Human-Centered Design Case Study</title>
+<meta name="description" content="A human-centered design case study for The Salvation Army: seven interviews, three observations, 105 ideas, and two prototypes.">
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-stretch:75% 100%;font-display:swap;src:url(fonts/bricolage-grotesque-variable.woff2) format("woff2-variations")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/instrument-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Sans";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-sans-latin-400-italic.woff2) format("woff2")}
+:root{
+  --bg:#FAFAF6; --ink:#1E1E24; --mute:#5C6168; --rule:#DDDCD4; --panel:#F0EFE8; --tape:#4A8FD6; --tape-ink:#fff;
+  --c-L:#D9776B;--c-D:#E8A15A;--c-G:#6FAE7E;--c-traditions:#62B8C9; --c-voice:#D9A3B4; --c-transition:#E3B33B; --c-fun:#B06AB3; --c-studentlife:#5FA37A; --c-nontrans:#4A8FD6; --c-longterm:#E0894A;
+  --l-evidence:#E3B33B; --l-decision:#4A8FD6; --l-mine:#D4674F; --l-ship:#5FA37A;
+  --maxw:720px; --wide:1040px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1E1E24; --ink:#F2F1EC; --mute:#A9ACB3; --rule:#3A3B42; --panel:#2A2B32;
+    --c-traditions:#5AA7B6; --c-voice:#C492A2; --c-transition:#CFA336; --c-fun:#9E61A1; --c-studentlife:#56936E; --c-nontrans:#4A8FD6; --c-longterm:#CB7D45;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1E1E24; --ink:#F2F1EC; --mute:#A9ACB3; --rule:#3A3B42; --panel:#2A2B32;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--tape)}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:"Bricolage Grotesque",sans-serif;font-stretch:88%;font-variation-settings:"wdth" 88;letter-spacing:-.02em;line-height:1.02;margin:0}
+h1{font-weight:800;font-size:clamp(34px,6vw,60px)}
+h2{font-weight:800;font-size:clamp(28px,4vw,40px)}
+h3{font-weight:600;font-size:22px;letter-spacing:-.01em;line-height:1.15;margin:28px 0 8px}
+p{margin:0 0 14px;max-width:68ch}
+ul{padding-left:20px;max-width:68ch}
+li{margin:4px 0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 16px}
+.wide{max-width:var(--wide);margin:0 auto;padding:0 16px}
+.muted{color:var(--mute)}
+.small{font-size:14px}
+button{font:inherit;color:inherit}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--rule)}
+.bar .in{max-width:var(--wide);margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar .name{font-weight:600}
+.bar .title{color:var(--mute)}
+.stages{display:flex;gap:4px;margin-left:0;list-style:none;padding:0;margin-top:0;margin-bottom:0}
+.stages .lab{font-size:13px;color:var(--mute);padding:6px 4px 6px 0}
+.stages button{background:none;border:0;padding:6px 8px;cursor:pointer;font-size:14px;color:var(--tape);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px;border-radius:4px}
+.stages button:hover,.stages button:focus-visible{color:var(--ink);background:var(--panel);text-decoration-color:var(--ink)}
+.stages button[aria-current="true"]{color:var(--ink);background:var(--panel);text-decoration:none;font-weight:600}
+.stages button b{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tape);margin-right:6px;vertical-align:1px}
+.stages button[aria-current="true"] b{background:var(--ink)}
+.pdf{font-size:14px;text-decoration:none;border:1px solid var(--rule);padding:6px 10px;border-radius:4px;color:var(--ink)}
+:focus-visible{outline:3px solid var(--tape);outline-offset:2px}
+@media (max-width:760px){.masthead{padding:18px 0 10px}.masthead .pdf{font-size:13px;padding:5px 9px}.bar .in{padding:8px 12px;gap:8px}.stages{margin-left:0;width:100%;justify-content:space-between;gap:0;flex-wrap:wrap}.stages button{font-size:13px;padding:4px 2px}.stages button b{display:none}.stages .lab{display:none}}
+
+/* tape label */
+.tape{display:inline-block;background:var(--tape);color:var(--tape-ink);font-weight:600;font-size:13px;line-height:1.3;padding:4px 12px;transform:rotate(-1.5deg);margin-bottom:14px}
+
+/* hero */
+.hero{margin:0 0 56px;padding-top:28px}
+.hero .frame{background:#fff;padding:14px;border:1px solid var(--rule);max-width:var(--maxw);margin:0 auto}
+.hero .photo{aspect-ratio:16/9;max-height:52vh;width:100%;object-fit:cover}
+.hero .cap{font-size:13px;color:var(--mute);margin:10px 0 0;max-width:none}
+@media (max-width:640px){.hero{padding-top:20px}.hero .frame{padding:8px;margin:0 16px}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hero .frame{background:#F2F1EC}}
+.hero .band{background:var(--bg);padding:28px 0 0}
+.hero p.sub{font-size:20px;line-height:1.4;margin:16px 0 18px;max-width:40ch}
+.masthead{padding:28px 0 18px}
+.masthead .wide{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.masthead .pdf{flex:0 0 auto}
+.masthead .kicker{flex:1 1 0;min-width:0}
+.masthead .kicker{font-family:"Bricolage Grotesque",sans-serif;font-variation-settings:"wdth" 88;font-weight:600;font-size:clamp(22px,3vw,30px);line-height:1.15;letter-spacing:-.01em;margin:0;max-width:none}
+.masthead .kicker span{display:block;font-family:"Instrument Sans",sans-serif;font-weight:500;font-size:15px;letter-spacing:0;color:var(--mute);margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.chips li{border:1px solid var(--rule);padding:4px 10px;border-radius:4px;font-size:14px}
+
+/* context */
+details.context{background:var(--panel);border-left:5px solid var(--tape);padding:14px 18px;margin:0 0 48px}
+details.context .k{display:block;font-size:13px;font-weight:600;color:var(--tape);margin-bottom:4px}
+details.context summary{cursor:pointer;font-weight:500;list-style:none;display:flex;gap:10px;align-items:baseline}
+details.context summary .more{color:var(--tape);text-decoration:underline;text-underline-offset:3px;font-size:14px;white-space:nowrap;margin-left:auto}
+details.context[open] summary .more{display:none}
+details.context summary::-webkit-details-marker{display:none}
+details.context summary::before{content:"+";font-weight:600;color:var(--tape);width:14px}
+details.context[open] summary::before{content:"–"}
+details.context .body{padding:12px 0 4px 24px}
+@media (max-width:640px){details.context summary{flex-wrap:wrap}details.context summary .more{margin-left:24px}}
+details.context .body p{margin-bottom:10px}
+
+/* glance */
+.glance{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--rule);border:1px solid var(--rule);margin:0 0 56px}
+.glance div{background:var(--bg);padding:16px 18px}
+.glance b{display:block;font-weight:600;margin-bottom:6px}
+.glance p{margin:0;font-size:15.5px}
+@media (max-width:640px){.glance{grid-template-columns:1fr}}
+
+/* sections */
+section.stage{padding:28px 0 8px;margin-bottom:40px;scroll-margin-top:70px}
+section.stage>.wrap>h2{margin-bottom:18px}
+
+/* lens strip */
+.lens{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:28px 0 8px;list-style:none;padding:0}
+.lens li{background:var(--panel);padding:12px 13px;font-size:14px;line-height:1.4;border-top:4px solid}
+.lens li b{display:block;font-weight:600;margin-bottom:4px}
+.lens .ev{border-color:var(--l-evidence)} .lens .de{border-color:var(--l-decision)} .lens .mi{border-color:var(--l-mine)} .lens .sh{border-color:var(--l-ship)}
+@media (max-width:760px){.lens{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.lens{grid-template-columns:1fr}}
+
+/* ruler */
+.ruler{margin:8px 0 26px}
+.ruler svg{width:100%;height:56px;display:block;overflow:visible}
+.ruler text{font:13px "Instrument Sans",sans-serif;fill:var(--mute)}
+.ruler line{stroke:var(--ink);stroke-width:1.5}
+.ruler circle{fill:var(--tape)}
+
+/* interview cards */
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.chip{border:1px solid var(--rule);background:none;padding:5px 10px;border-radius:999px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none;padding:0;margin:0 0 10px}
+.card{border:1.5px solid var(--ink);padding:14px 16px;font-size:15px;line-height:1.45;background:var(--bg)}
+.card.hide{display:none}
+.card .who{font-weight:600;display:flex;justify-content:space-between;gap:10px}
+.card .who span{font-weight:400;color:var(--mute);font-size:14px}
+.card ul{padding-left:18px;margin:8px 0 0;font-size:14.5px;list-style:disc}
+.card .mine{display:inline-block;background:var(--l-mine);color:#fff;font-size:12px;padding:1px 7px;margin-top:8px}
+@media (max-width:640px){.cards{grid-template-columns:1fr}}
+
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 8px}
+.quotes blockquote{margin:0;border-left:4px solid var(--tape);padding:4px 0 4px 14px;font-size:17px;line-height:1.4}
+.quotes cite{display:block;font-style:normal;color:var(--mute);font-size:14px;margin-top:6px}
+@media (max-width:640px){.quotes{grid-template-columns:1fr}}
+
+/* empathy map */
+.emap{display:grid;grid-template-columns:1fr;gap:18px;align-items:start;margin:24px 0 8px}
+.emap figure{margin:0}
+.emap figure button{display:block;border:0;padding:0;background:none;cursor:zoom-in;width:100%}
+.emap figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:13.5px;line-height:1.35}
+.quad div{background:var(--panel);padding:10px 11px}
+.quad b{display:block;margin-bottom:4px;font-weight:600}
+.quad span{display:block;padding:2px 4px;margin:1px -4px;border-radius:3px}
+.quad span.lit{background:var(--c-transition);color:#1E1E24}
+@media (max-width:520px){.quad{grid-template-columns:1fr}}
+
+/* personas */
+.personas{display:grid;grid-template-columns:1fr 1fr;gap:12px;list-style:none;padding:0;margin:0 0 6px}
+.persona{border:1.5px solid var(--ink);padding:14px 16px;background:var(--bg);cursor:pointer;text-align:left;font-size:15px;line-height:1.45;width:100%}
+.persona[aria-pressed="true"]{background:var(--panel);box-shadow:inset 0 0 0 2px var(--c-transition)}
+.persona .name{font-weight:600;display:flex;justify-content:space-between}
+.persona .name span{font-weight:400;color:var(--mute);font-size:14px}
+.persona .need{margin-top:6px}
+.persona .because{color:var(--mute);margin-top:4px;font-size:14.5px}
+@media (max-width:640px){.personas{grid-template-columns:1fr}}
+
+/* journey */
+.journey{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0 6px}
+.journey div{background:var(--panel);padding:12px 13px;font-size:14px;line-height:1.4;border-top:4px solid var(--c-transition)}
+.journey b{display:block;font-weight:600;margin-bottom:4px}
+.journey i{display:block;color:var(--mute);font-style:normal;margin-top:6px;font-size:13.5px}
+@media (max-width:760px){.journey{grid-template-columns:1fr 1fr}}
+@media (max-width:420px){.journey{grid-template-columns:1fr}}
+
+/* HMW list */
+.hmw{list-style:none;padding:0;margin:0 0 20px;max-width:none}
+.hmw li{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.hmw li::before{content:"";width:12px;height:12px;flex:0 0 12px;background:var(--sw);border-radius:2px;position:relative;top:1px}
+.hmw li span{color:var(--mute);margin-left:auto;font-size:14px;white-space:nowrap}
+
+/* explorer */
+.explorer{margin:20px 0 10px}
+.exp-grid{display:grid;grid-template-columns:1fr;gap:18px}
+.exp-side{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+@media (max-width:640px){.exp-side{grid-template-columns:1fr}}
+.board{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;max-width:460px}
+.tile{aspect-ratio:1;border:0;padding:0;cursor:pointer;position:relative;background:var(--sw);border-radius:2px;transition:opacity .15s,transform .15s}
+.tile.dim{opacity:.18}
+.tile.ring{box-shadow:0 0 0 3px var(--bg),0 0 0 5.5px var(--ink)}
+.tile:hover,.tile:focus-visible{transform:scale(1.08);z-index:2}
+.tile small{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;color:rgba(0,0,0,.55);font-weight:600}
+.exp-side{font-size:14.5px;line-height:1.4}
+.exp-side .pick{min-height:92px;background:var(--panel);padding:12px 13px;margin-bottom:12px;border-left:5px solid var(--sw,var(--rule))}
+.exp-side .pick b{display:block;font-weight:600}
+.legend{list-style:none;padding:0;margin:0}
+.legend button{display:flex;width:100%;align-items:center;gap:10px;background:none;border:0;border-bottom:1px solid var(--rule);padding:7px 2px;cursor:pointer;text-align:left;font-size:14.5px}
+.legend button[aria-pressed="true"]{font-weight:600}
+.legend i{width:14px;height:14px;background:var(--sw);border-radius:2px;flex:0 0 14px}
+.legend em{margin-left:auto;font-style:normal;color:var(--mute)}
+.legend .bar{height:4px;background:var(--sw);margin-top:3px;border-radius:2px}
+.exp-list{margin:0;padding:0;list-style:none;font-size:14px;max-height:340px;overflow:auto;border-top:1px solid var(--rule)}
+.exp-list li{padding:6px 2px;border-bottom:1px solid var(--rule)}
+.exp-list li b{font-weight:600;margin-right:4px}
+
+/* chose table + tables */
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0 18px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;background:var(--panel)}
+.tbl-wrap{overflow-x:auto}
+
+/* tabs */
+.tabs{display:flex;gap:4px;border-bottom:1.5px solid var(--ink);margin:16px 0 20px}
+.tabs button{background:none;border:0;padding:10px 14px;cursor:pointer;font-weight:500;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1.5px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.panel[hidden]{display:none}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0 18px;counter-reset:step}
+.flow div{background:var(--panel);padding:10px 11px;font-size:13.5px;line-height:1.35;position:relative}
+.flow div::before{counter-increment:step;content:counter(step);display:inline-block;background:var(--ink);color:var(--bg);font-weight:600;font-size:12px;width:20px;height:20px;border-radius:50%;text-align:center;line-height:20px;margin-bottom:6px}
+.flow b{display:block;font-weight:600}
+@media (max-width:760px){.flow{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:420px){.flow{grid-template-columns:1fr 1fr}}
+
+.rules{columns:2;column-gap:28px;font-size:15px}
+@media (max-width:640px){.rules{columns:1}}
+
+.flyers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0 6px}
+.flyers figure{margin:0}
+.flyers figure button{display:block;border:0;padding:0;background:none;cursor:zoom-in;width:100%}
+.flyers figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.before{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.before figure{margin:0;opacity:.85}
+.before figcaption{font-size:13px;color:var(--mute);margin-top:4px}
+@media (max-width:640px){.flyers,.before{grid-template-columns:1fr}}
+
+/* feedback */
+.fb{list-style:none;padding:0;margin:14px 0 6px;max-width:none}
+.fb details{border-bottom:1px solid var(--rule)}
+.fb summary{cursor:pointer;padding:12px 0;font-weight:500;list-style:none;display:flex;gap:12px;align-items:baseline}
+.fb summary::-webkit-details-marker{display:none}
+.fb summary::before{content:"+";color:var(--tape);font-weight:600;width:14px;flex:0 0 14px}
+.fb details[open] summary::before{content:"–"}
+.fb .ch{padding:0 0 14px 26px;color:var(--ink)}
+.fb .ch b{font-weight:600}
+.fb .tag{display:inline-block;background:var(--l-mine);color:#fff;font-size:12px;padding:1px 7px;margin-left:8px;vertical-align:1px}
+
+.vid{margin:14px 0 6px}
+.vid video{width:100%;height:auto;display:block;background:#000;border:1px solid var(--rule)}
+.vid figcaption,.vid-print figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.vid-print{display:none;margin:12px 0 6px}
+.vid-print img{max-height:60mm;width:auto}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0 6px;list-style:none;padding:0}
+.metrics li{background:var(--panel);padding:14px 15px;font-size:15px;line-height:1.4;border-top:4px solid var(--l-ship)}
+.metrics b{display:block;font-weight:600;margin-bottom:4px}
+@media (max-width:640px){.metrics{grid-template-columns:1fr}}
+
+.ph{background:var(--c-transition);color:#1E1E24;font-weight:600;font-size:12px;padding:1px 6px;border-radius:2px;margin-right:6px;vertical-align:1px;white-space:nowrap}
+.phlist{border:1.5px solid var(--rule);padding:14px 18px;margin:0 0 40px;font-size:15px}
+.phlist b{font-weight:600}
+
+dl.gloss{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;font-size:15px;max-width:68ch}
+dl.gloss dt{font-weight:600}
+dl.gloss dd{margin:0}
+@media (max-width:520px){dl.gloss{grid-template-columns:1fr}dl.gloss dd{margin-bottom:8px}}
+
+footer{border-top:1px solid var(--rule);padding:28px 0 60px;margin-top:40px;font-size:15px}
+footer .row{display:flex;flex-wrap:wrap;gap:18px}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(96vw,1400px)}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+dialog img{max-height:92vh;width:auto;max-width:96vw}
+dialog button{position:fixed;top:12px;right:12px;background:#fff;color:#000;border:0;padding:8px 12px;cursor:pointer;font-weight:600}
+
+@media print{
+  @page{size:letter;margin:14mm 12mm}
+  .bar,.pdf,.filters,dialog,.tile small,.chip,#cardcount,.tabs,.exp-side .pick,.emap figcaption,.flyers figcaption .tap{display:none!important}
+  body{font-size:10.5pt;background:#fff;color:#1E1E24}
+  :root{--bg:#fff;--panel:#F0EFE8}
+  h2{font-size:24pt}
+  .stage{margin-bottom:18px;padding-top:10px}
+  .ui,.vid{display:none!important}
+  .vid-print{display:block;break-inside:avoid}
+  .tape{display:block;width:max-content;transform:none;break-after:avoid}
+  .tape+h2{break-before:avoid}
+  h2,h3,.panel-title{break-after:avoid}
+  .stage{padding-top:0}
+  .legend button span{flex:1}
+  .lens,.glance,.card,.persona,.journey,.flow,.metrics li,details,.quotes,table,.flyers,.before,.emap figure,.quad div,.hmw,.legend,.filters+.cards li{break-inside:avoid}
+  .masthead+.bar{display:none}
+  .ruler text{font-size:24px} .ruler circle{r:9}
+  .emap{grid-template-columns:1fr;gap:12px}
+  .emap figure img{max-height:110mm;width:100%;object-fit:cover}
+  .board,.exp-side .pick{display:none!important}
+  .legend{margin-top:6px} .legend button{padding:9px 2px;font-size:11pt} .legend .bar{height:7px;margin-top:5px}
+  .exp-grid{display:block}
+  footer{break-before:avoid;padding-top:14px}
+  #appendix h2{font-size:18pt}
+  .exp-grid{grid-template-columns:1fr}
+  .board{max-width:420px}
+  .exp-list{display:none}
+  #appendix{display:block!important;break-before:page}
+  #appendix ol{columns:3;column-gap:16px;font-size:8pt;line-height:1.3;padding-left:16px}
+  #appendix li{break-inside:avoid;margin:0 0 3px}
+  .flyers img,.before img{max-height:60mm;width:auto;margin:0 auto}
+  .hero .photo{max-height:70mm}
+  .cards{grid-template-columns:1fr 1fr}
+  .lens,.journey,.metrics{display:table;width:100%;table-layout:fixed;border-spacing:8px 0;margin-left:-8px;margin-right:-8px}
+  .lens li,.journey div,.metrics li{display:table-cell;vertical-align:top}
+  .flow{display:table;width:100%;table-layout:fixed;border-spacing:5px 0}
+  .flow div{display:table-cell;vertical-align:top}
+  .flow div::before{counter-increment:step}
+  .glance{margin-bottom:28px}
+  h3+.journey,h3+.flow,h3+.fb,h3+ul,h3+p,h3+.flyers,h3+.quotes{break-before:avoid}
+  .hero .photo{max-height:42vh}
+  .hero .frame{border:0;padding:0}
+  .panel[hidden]{display:block!important}
+  .panel-title{display:block!important;font:600 16pt "Bricolage Grotesque",sans-serif;margin:10px 0 6px}
+  details>summary::before{content:""!important}
+  .fb .ch{display:block}
+  a{color:inherit;text-decoration:none}
+  .context{break-inside:avoid}
+  .masthead{padding-top:0}
+}
+.panel-title{display:none}
+#appendix{display:none}
+.ph{display:inline-block}
+.fig{margin:14px 0 6px}.fig button{display:block;border:0;padding:0;background:none;cursor:zoom-in;width:100%}.fig figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.grids{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0 8px}
+.grids figure{margin:0;background:var(--panel);padding:10px}
+.grids svg{width:100%;height:auto;display:block}
+.grids text{font:11px "Instrument Sans",sans-serif;fill:var(--mute)}
+.board-img{margin:0 0 48px}.board-img img{border:1px solid var(--rule)}
+@media print{.board-img img{max-height:150mm;width:auto;margin:0 auto}}
+.grids text.axl{font-weight:600;font-size:12px;fill:var(--ink)}
+.grids .ax{stroke:var(--mute);stroke-width:1.5}
+.grids circle{fill:var(--tape)}
+.grids figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+@media (max-width:640px){.grids{grid-template-columns:1fr}}
+.board{grid-template-columns:repeat(15,1fr);max-width:520px}
+@media print{.grids{break-inside:avoid}.fig img{max-height:80mm;width:auto}}
+</style>
+<style>
+.goal{margin:12px 0 14px;border-left:4px solid var(--tape);padding:4px 0 4px 14px;font-size:16px;line-height:1.45}
+.goal b{font-weight:600}
+.htl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 8px}
+.htl div{background:var(--panel);padding:12px 13px;font-size:14.5px;line-height:1.45;border-top:4px solid var(--l-decision)}
+.htl b{display:block;font-weight:600;margin-bottom:4px}
+.journey6{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:640px){.htl,.journey6{grid-template-columns:1fr}}
+@media print{.htl,.journey6{display:table;width:100%;table-layout:fixed;border-spacing:8px 0}.htl div,.journey6 div{display:table-cell;vertical-align:top}.journey6{display:grid}}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="wide">
+    <p class="kicker"><span>Leela Shankar</span>Designing the Human-Animal Connection, a Human-Centered Design Case Study</p>
+    <a class="pdf" href="Leela_Shankar_Human_Animal_Connection_Case_Study.pdf" download>Download PDF</a>
+  </div>
+</div>
+<div class="bar">
+  <div class="in">
+    <ul class="stages" aria-label="Jump to a stage">
+      <li class="lab">Jump to:</li>
+      <li><button onclick="go('brief')"><b></b>Brief</button></li>
+      <li><button onclick="go('empathize')"><b></b>Empathize</button></li>
+      <li><button onclick="go('define')"><b></b>Define</button></li>
+      <li><button onclick="go('ideate')"><b></b>Ideate</button></li>
+      <li><button onclick="go('prototype')"><b></b>Prototype</button></li>
+      <li><button onclick="go('test')"><b></b>Test</button></li>
+      <li><button onclick="go('handoff')"><b></b>Takeaways</button></li>
+    </ul>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wide" style="padding:0">
+    <div class="frame">
+    <button style="border:0;padding:0;background:none;cursor:zoom-in;width:100%" onclick="zoom('img/assumptions-inverses.jpg','Assumptions and Inverses on the whiteboard')" aria-label="Enlarge the Assumptions and Inverses photo">
+      <img class="photo" src="img/assumptions-inverses.jpg" alt="Whiteboard with purple, green, and yellow sticky notes. A purple note at the top branches into notes reading ethical and reciprocal; other notes read visible, invisible, positive impacts, do animals want bonds with humans, translatable, measurable, and change over time" width="1100" height="865">
+    </button>
+    <p class="cap">Assumptions and Inverses: testing one of our POVs on the whiteboard.<span class="ui"> Tap to enlarge.</span></p>
+    </div>
+  </div>
+  <div class="wrap band">
+    <span class="tape">What we found</span>
+    <h1>Animals can bring people together, without a long-term commitment.</h1>
+    <p class="sub">What seven interviews, three observations, 105 ideas, and two tested prototypes taught our team about animals, connection, and recovery, for The Salvation Army.</p>
+    <ul class="chips">
+      <li>My role: research, synthesis, ideation, prototypes, testing</li>
+      <li>Oct 27 to Dec 4, 2026</li>
+      <li>Team of 4</li>
+      <li>4 project partners</li>
+    </ul>
+  </div>
+</header>
+
+<div class="wrap">
+  <details class="context">
+    <summary><span><span class="k">About the class and where this project sits</span>Design Project 3 of 3, Human-Centered Design (ENGR 180), Harvey Mudd College, Fall 2026.</span><span class="more">Read more</span></summary>
+    <div class="body">
+      <p><b>The class.</b> A project-based course in human-centered design open to all five Claremont Colleges, taught at the Hive. Each design project runs the same steps: empathy research, reframing, ideation, prototyping, and iteration.</p>
+      <p><b>Where this sits.</b> DP2 was Alumni Connections (<a href="https://leelashankar1.github.io/alumni-connections/">case study</a>). DP3, this project, is a five-week team sprint ending with a final expo on December 3, 2026.</p>
+      <p><b>The brief.</b> "Designing the Human-Animal Connection." Partners: The HIVE, The Salvation Army Orange County Center of Hope, The Salvation Army's Center for Applied Research &amp; Innovation (CARI), and the City of Anaheim. Our work feeds CARI's research starting in January 2027.</p>
+      <p><b>Status.</b> Complete. The project ended with the final expo on December 3, 2026, and a written summary for CARI.</p>
+      <p><b>Team of 4.</b> Where this page says "I," it is my work. Where it says "we," it is the team's.</p>
+    </div>
+  </details>
+
+  <div class="glance">
+    <div><b>Problem</b><p>For people experiencing homelessness and substance use disorders, recovery involves more than treatment and housing. CARI is exploring whether human-animal connection could help, and asked us to discover what is not yet known, not to prove that it works.</p></div>
+    <div><b>My role</b><p>I worked on every stage except the interviews, which teammates ran. I did background research on animal-assisted therapy, observed Memorial Park, synthesized interview notes into point-of-view statements, brainstormed about a quarter of our 105 ideas, worked on both prototypes and the story spine, and presented at the expo.</p></div>
+    <div><b>What we made</b><p>Two experience prototypes, each tested with volunteers and revised: Dog Kitchen, a cooking class that makes food for shelter dogs, and Bird Watching, guided trips that mix students and seniors. We presented Dog Kitchen at the final expo.</p></div>
+    <div><b>Biggest lesson</b><p>People need a clear reason to connect, and testing small changes again and again is what makes an experience work.</p></div>
+  </div>
+  <figure class="fig board-img">
+    <img src="img/figjam-board.jpg" alt="Overview of the team's FigJam board, zoomed out: colored sticky notes, photos, and frames arranged from background research and observations at top left, through the empathy map, POVs, 2x2s, and ideas, to prototypes, testing, and conclusions at the bottom" width="1100" height="1017">
+    <figcaption>Our team's FigJam board, from research to testing and conclusions. Text is blurred to protect interviewees' privacy.</figcaption>
+  </figure>
+</div>
+
+<!-- BRIEF -->
+<section class="stage" id="brief">
+  <div class="wrap">
+    <span class="tape">The brief</span>
+    <h2>Recovery is more than treatment.</h2>
+    <p>The Salvation Army's Center of Hope in Anaheim brings together a homeless shelter, permanent housing, and support services. Many people there are dealing with trauma, substance use, isolation, and broken relationships. CARI is considering whether animal-assisted experiences could add to existing recovery support through connection, trust, purpose, and belonging.</p>
+    <p>The brief offered five starting points. Our team took <b>Regulation + Wellbeing</b>: calming, grounding, stress reduction, touch, routine, and emotional regulation, in everyday pet relationships and in structured settings.</p>
+    <h3>The boundary we worked within</h3>
+    <p>CARI's trauma-informed researchers lead all research with people experiencing homelessness or receiving recovery services. Students do not interview, observe, or test with those groups. So we talked with pet owners, people who avoid animals, students, and others whose experiences could inform CARI's later work.</p>
+    <ul class="lens">
+      <li class="ev"><b>Evidence</b>Project brief from CARI and the Hive. Five-week sprint.</li>
+      <li class="de"><b>Decision</b>Regulation + Wellbeing as our starting point.</li>
+      <li class="mi"><b>My part</b>Background research on animal-assisted therapy.</li>
+      <li class="sh"><b>If shipped</b>Nothing here is a treatment claim. Our job was to find questions worth testing.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- EMPATHIZE -->
+<section class="stage" id="empathize">
+  <div class="wrap">
+    <span class="tape">Empathize</span>
+    <h2>Seven people, three places, and a stack of research.</h2>
+
+    <h3>Background research</h3>
+    <p>We read across three topics: substance use, homelessness, and animal-assisted therapy. A few points that shaped our thinking:</p>
+    <ul>
+      <li>An <a href="https://pubmed.ncbi.nlm.nih.gov/31456130/" rel="noopener">integrative review of homeless people and their animal companions</a> found that pets can reduce loneliness and stress, and that caring for an animal can reduce risky behaviors. It also found costs: veterinary care is hard to afford, and owners face reduced access to transport, health care, and services.</li>
+      <li>A <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12180202/" rel="noopener">study of 8 people with substance use disorder who own dogs</a> reported that caring for their dogs gave them daily structure, and participants described cutting back their use to care for their dogs.</li>
+      <li>The <a href="https://www.uclahealth.org/programs/pac/about-us/animal-assisted-therapy-research" rel="noopener">UCLA Health animal-assisted therapy overview</a> describes lower anxiety and loneliness, and says animals can reduce initial resistance to therapy.</li>
+      <li>In the 2025 Los Angeles count, about 1 in 5 homeless individuals had a pet, and <a href="https://www.goodgoodgood.co/articles/pet-friendly-homeless-shelters-california" rel="noopener">nearly half of homeless pet owners had been turned away</a>.</li>
+    </ul>
+
+    <h3>Observation</h3>
+    <p>We observed three public places using AEIOU (activities, environments, interactions, objects, users), watching how people and animals share space.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>Place</th><th>What stood out</th></tr>
+      <tr><td>Marston Quad</td><td>A dog-walking group whose dogs were all the same breed; a big, open lawn that "feels central" but private once you sit down.</td></tr>
+      <tr><td>Claremont Village Farmer's Market</td><td>A service dog waiting quietly for its owner; repeating signs that ban non-service dogs; tall tents that felt "overwhelming."</td></tr>
+      <tr><td>Memorial Park</td><td>Pets mostly staying on the grass in sight of their owners; people walking dogs while chatting with friends; one space holding many kinds of activity at once.</td></tr>
+    </table></div>
+
+    <h3>Analogous research</h3>
+    <ul>
+      <li><b>Pilgrim Place</b>, a senior living community in Claremont. We admired how it builds community for people whose lives were uprooted: resident-chosen activities, a shared noon meal, and a pet-friendly policy.</li>
+      <li><b>Ventura Recovery Center</b>, which offers equine therapy built around trust, patience, boundaries, and accountability. Its program page says this helps clients who are less comfortable with talk therapy.</li>
+      <li><b>Life of Pi.</b> After the Farm Caretaker interview, we read the story as a metaphor: the zoo as order and home, the shipwreck as a sudden loss of security.</li>
+    </ul>
+
+    <h3>Seven interviews</h3>
+    <p>Teammates interviewed 7 people, from a high school student to a 90-year-old, and from a horse rider to someone who grew up with no pets at all. Interviewees go by the nicknames we used on our board.</p>
+    <div class="filters" role="group" aria-label="Filter interviews">
+      <button class="chip" aria-pressed="true" data-f="all">All 7</button>
+      <button class="chip" aria-pressed="false" data-f="owns">Own animals now</button>
+      <button class="chip" aria-pressed="false" data-f="none">Do not own animals</button>
+    </div>
+    <ul class="cards" id="cards">
+      <li class="card" data-tags="owns"><div class="who">The Yogi <span>Lives with a dog and two cats</span></div><ul><li>Her animals make her calmer, when she has the capacity to interact with them.</li><li>When she is overwhelmed and overstimulated, she finds a place to be alone.</li></ul></li>
+      <li class="card" data-tags="owns"><div class="who">Pet Owner <span>Lives with a dog and two cats</span></div><ul><li>Was worried his family could not care for pets well enough.</li><li>Walks the dog when overwhelmed or angry; cuddles the cats before bed.</li></ul></li>
+      <li class="card" data-tags="owns"><div class="who">Horse Girl <span>College student, horse and dog</span></div><ul><li>Grew up riding with her dad; only rides when he rides with her.</li><li>Riding connects her to her family and culture.</li></ul></li>
+      <li class="card" data-tags="owns"><div class="who">Hamster Owner <span>College student abroad</span></div><ul><li>Moves often, so she keeps hamsters, which need less long-term care.</li><li>Sees animals and people as both connected and independent.</li></ul></li>
+      <li class="card" data-tags="none"><div class="who">Farm Caretaker <span>High school student</span></div><ul><li>Losing his swim team and schedule hurt his wellbeing; caring for farm animals at his new school built a new routine.</li><li>Volunteered at a youth shelter but wondered if the help lasted.</li></ul></li>
+      <li class="card" data-tags="none"><div class="who">Retired Senior <span>Senior living community</span></div><ul><li>Loves dogs but thinks owning one at her age would be irresponsible.</li><li>Loves to be around her son's calm dog.</li></ul></li>
+      <li class="card" data-tags="none"><div class="who">Student <span>College student, no pets growing up</span></div><ul><li>Copes by journaling, walking, and talking to family and friends.</li><li>Credits stable housing, private space, and people to talk to.</li></ul></li>
+    </ul>
+    <p class="small muted" id="cardcount">Showing 7 of 7.</p>
+
+    <h3>What we heard</h3>
+    <ul>
+      <li><b>Animals calm people, until they do not.</b> The Yogi and Pet Owner find their animals grounding, but the Yogi wants to be alone when she is overstimulated.</li>
+      <li><b>Ownership can feel like too much.</b> The Retired Senior and Hamster Owner both chose to avoid long-term pet care while still valuing animals.</li>
+      <li><b>Seeing your effect matters.</b> The Farm Caretaker valued watching the animals get better more than giving money to a cause he could not see.</li>
+      <li><b>Animals can connect people to people.</b> For Horse Girl, riding is how she connects with her dad and their culture.</li>
+      <li><b>Routine and identity hold people up.</b> Losing a team and a schedule hurt the Farm Caretaker's wellbeing; a new routine helped.</li>
+    </ul>
+
+    <div class="quotes">
+      <blockquote>"You choose your horse but the horse also chooses you."<cite>Horse Girl</cite></blockquote>
+      <blockquote>"For someone my age, dogs represent a risk."<cite>Retired Senior</cite></blockquote>
+      <blockquote>"Hamsters give limited responses, but I gradually learned the minor cues."<cite>Hamster Owner</cite></blockquote>
+      <blockquote>"[Homeless individuals]'ve lost their habitat, not only their home, but they've lost their society."<cite>Farm Caretaker</cite></blockquote>
+    </div>
+
+    <h3>Making sense of it</h3>
+    <p>We built a composite empathy map across all seven interviews. Below is a short version of the board.<span class="ui"> Pick a POV in the next section to see which notes it grew from.</span></p>
+    <div class="quad" id="quad" style="margin:16px 0 8px">
+      <div><b>Say</b><span data-p="p4">"You choose your horse but the horse also chooses you."</span><span>"It is reassuring to have an animal want to be next to you."</span><span>"Walks are better with dogs...they get you going."</span><span data-p="p3">Lost a team, a discipline, and a schedule after moving</span><span data-p="p3">"I got to see the sheep get better."</span><span data-p="p1">Connection means feeling heard</span><span data-p="p2">Thinks of hamsters as part of the ecosystem of her apartment</span></div>
+      <div><b>Think</b><span>Owning a dog at her age would be irresponsible</span><span>Animals can overstimulate you during yoga or sensory overload</span><span data-p="p2">Hamsters do not see you as their owner</span><span data-p="p2">Animals and humans are co-dependent and independent at once</span><span data-p="p3">Caring for animals gives visible evidence of your effort</span><span data-p="p3">Help that fixes the surface does not fix the root</span><span data-p="p1">Copes without animals because of stable housing and people to talk to</span></div>
+      <div><b>Do</b><span data-p="p4">Only rides when her dad rides with her</span><span data-p="p4">Imagines riding when she is stressed</span><span>Goes somewhere alone when overstimulated</span><span>Walks the dog when angry; cuddles the cats before bed</span><span data-p="p2">Leaves hamsters alone with food and water; pets them now and then</span><span data-p="p3">Goes back to care for the chickens even when not scheduled</span><span data-p="p1">Journals, walks, talks to family and friends</span></div>
+      <div><b>Feel</b><span data-p="p4">Connected to her dad, family, and culture through horses</span><span>Calmer and grounded with her dog and cats, when she has capacity</span><span data-p="p1">Supported by her environment and community</span><span data-p="p3">Loss and confusion, later turned into motivation</span><span data-p="p2">Less attached to hamsters than to cats and dogs</span><span>Nervous about pet care, then calmed by the animals</span></div>
+    </div>
+
+    <ul class="lens">
+      <li class="ev"><b>Evidence</b>7 interviews, 3 AEIOU observations, 3 analogous examples, background research across 3 topics.</li>
+      <li class="de"><b>Decision</b>Talk with people who do not own animals too, as the brief asked, not only animal lovers.</li>
+      <li class="mi"><b>My part</b>Background research on animal-assisted therapy; observed Memorial Park; analogous research; the empathy map. I did not run the interviews.</li>
+      <li class="sh"><b>If shipped</b>CARI would need to check every pattern here with the people it serves. Our sample is small and outside the target group.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- DEFINE -->
+<section class="stage" id="define">
+  <div class="wrap">
+    <span class="tape">Define</span>
+    <h2>Four points of view, two favorites.</h2>
+    <p>I synthesized my teammates' interview notes into point-of-view statements: a user, what they need, and the insight behind it. We wrote four and starred two as our strongest.<span class="ui"> Select one to see the empathy-map notes it grew from.</span></p>
+    <ul class="personas">
+      <li><button class="persona" aria-pressed="false" data-p="p3"><div class="name">Farm Caretaker <span>Starred</span></div><div class="need">A high school student who moved from a dense city abroad to an American suburb needs to feel adjusted to the move by building a sense of belonging and control over his life</div><div class="because">because caring for farm animals gave him a routine of his own, which helped him reclaim his time and build confidence.</div></button></li>
+      <li><button class="persona" aria-pressed="false" data-p="p4"><div class="name">Horse Girl <span>Starred</span></div><div class="need">A college student and horse lover with family roots in Guerrero, Mexico needs to feel connected to her dad, extended family, and culture while living in the United States</div><div class="because">because riding and caring for horses with her family connects them to a community from Guerrero in LA County.</div></button></li>
+      <li><button class="persona" aria-pressed="false" data-p="p2"><div class="name">Hamster Owner</div><div class="need">An international student who often moves between countries needs emotional support from an animal's quiet presence without long-term commitment</div><div class="because">because frequent moves pushed her away from pets that need years of care, and she still finds their interactions meaningful.</div></button></li>
+      <li><button class="persona" aria-pressed="false" data-p="p1"><div class="name">Student</div><div class="need">A college student who values safe, quiet, private places needs spaces she can count on to process her emotions and seek support from her community</div><div class="because">because having the choice of how to calm herself makes her feel capable, and human reassurance grounds her.</div></button></li>
+    </ul>
+    <p class="small muted ui">Click a POV to light up its notes on the empathy map above.</p>
+
+    <h3>Iterating a POV</h3>
+    <p>We reworked the Farm Caretaker POV on the whiteboard. The need shifted from adjusting to a move toward trust: he wants to know that his bond with the animals is ethical and good for them too. Then we mapped the assumptions inside that need, and their inverses: whether an animal's wellbeing is visible or invisible, and whether it can be measured and tracked over time.</p>
+    <div class="flyers">
+      <figure><button onclick="zoom('img/pov-whiteboard.jpg','POV iteration on the whiteboard')"><img src="img/pov-whiteboard.jpg" alt="Whiteboard reading: User: a college student moved from a dense city to an American suburb, who found purpose and emotional comforts by taking care of farm animals. Need: to trust that the animal-human connection is ethical and reciprocal by finding visible confirmation of his positive impacts on animals. Insight: yet he is torn about whether human-animal bonds consider animal's vulnerability and honor their agency and wellbeing" width="826" height="1100"></button><figcaption>POV iteration, with sticky-note comments.<span class="ui"> Tap to enlarge.</span></figcaption></figure>
+      <figure><button onclick="zoom('img/assumptions-inverses.jpg','Assumptions and Inverses')"><img src="img/assumptions-inverses.jpg" alt="Assumptions and Inverses sticky notes on a whiteboard" width="1100" height="865"></button><figcaption>Assumptions and Inverses for the same POV.<span class="ui"> Tap to enlarge.</span></figcaption></figure>
+    </div>
+
+    <h3>Two 2x2s</h3>
+    <p>We placed all seven interviewees on two grids. Both put social against independent; one adds caregiver against care-receiver, the other whether a person likes physical touch.</p>
+    <div class="grids">
+      <figure><svg viewBox="0 0 320 300" role="img" aria-labelledby="g1t"><title id="g1t">2x2: Social to Independent across, Caregiver at top, Care-receiver at bottom</title>
+        <line x1="160" y1="20" x2="160" y2="270" class="ax"/><line x1="20" y1="145" x2="300" y2="145" class="ax"/>
+        <text class="axl" x="160" y="14" text-anchor="middle">Caregiver</text><text class="axl" x="160" y="290" text-anchor="middle">Care-receiver</text><text class="axl" x="22" y="138">Social</text><text class="axl" x="298" y="138" text-anchor="end">Independent</text>
+        <circle cx="75" cy="85" r="6"/><text x="75" y="75" text-anchor="middle">Horse Girl</text>
+        <circle cx="185" cy="75" r="6"/><text x="185" y="65" text-anchor="middle">Farm Caretaker</text>
+        <circle cx="250" cy="105" r="6"/><text x="250" y="95" text-anchor="middle">Pet Owner</text>
+        <circle cx="190" cy="145" r="6"/><text x="196" y="162">The Yogi</text>
+        <circle cx="155" cy="185" r="6"/><text x="155" y="203" text-anchor="middle">Student</text>
+        <circle cx="75" cy="200" r="6"/><text x="75" y="218" text-anchor="middle">Retired Senior</text>
+        <circle cx="240" cy="220" r="6"/><text x="240" y="238" text-anchor="middle">Hamster Owner</text>
+      </svg><figcaption>Grid 1. Positions redrawn from our board, approximate.</figcaption></figure>
+      <figure><svg viewBox="0 0 320 300" role="img" aria-labelledby="g2t"><title id="g2t">2x2: Social to Independent across, Likes physical touch at top, Does not like physical touch at bottom</title>
+        <line x1="160" y1="20" x2="160" y2="270" class="ax"/><line x1="20" y1="145" x2="300" y2="145" class="ax"/>
+        <text class="axl" x="160" y="14" text-anchor="middle">Likes physical touch</text><text class="axl" x="160" y="290" text-anchor="middle">Does not like physical touch</text><text class="axl" x="22" y="138">Social</text><text class="axl" x="298" y="138" text-anchor="end">Independent</text>
+        <circle cx="65" cy="70" r="6"/><text x="65" y="60" text-anchor="middle">Retired Senior</text>
+        <circle cx="245" cy="50" r="6"/><text x="245" y="40" text-anchor="middle">Hamster Owner</text>
+        <circle cx="190" cy="90" r="6"/><text x="176" y="80" text-anchor="middle">Farm Caretaker</text>
+        <circle cx="255" cy="100" r="6"/><text x="262" y="118" text-anchor="middle">Pet Owner</text>
+        <circle cx="145" cy="115" r="6"/><text x="120" y="128" text-anchor="middle">Student</text>
+        <circle cx="200" cy="145" r="6"/><text x="206" y="162">The Yogi</text>
+        <circle cx="70" cy="225" r="6"/><text x="70" y="243" text-anchor="middle">Horse Girl</text>
+      </svg><figcaption>Grid 2. Positions redrawn from our board, approximate.</figcaption></figure>
+    </div>
+
+    <h3>Journey map: Farm Caretaker</h3>
+    <p>We mapped the Farm Caretaker's path from the move to a steady routine.</p>
+    <div class="journey journey6">
+      <div><b>The move</b>His family moves abroad to an American suburb. The sudden disconnection and change of place are hard to handle.</div>
+      <div><b>A new school</b>He finds his pace on the swim team, but anxiety from family and school still weighs on him.</div>
+      <div><b>An opening</b>He gets the chance to start a program on the school farm.</div>
+      <div><b>A surprise</b>He came to care for the plants, and ended up caring for the animals: chickens, sheep, and a peacock.</div>
+      <div><b>Fulfillment</b>He finds deep fulfillment, especially watching a wounded sheep recover with his help.</div>
+      <div><b>Routine</b>A stable animal care routine becomes an inseparable part of his high school life.</div>
+    </div>
+
+    <ul class="lens">
+      <li class="ev"><b>Evidence</b>4 POVs from 7 interviews; 2 starred. Two 2x2s. One POV reworked and stress-tested. A journey map.</li>
+      <li class="de"><b>Decision</b>Star the Farm Caretaker and Horse Girl POVs as strongest: belonging through routine, and connection to people through animals.</li>
+      <li class="mi"><b>My part</b>Synthesized interview notes into POVs; worked on the POV iteration, Assumptions and Inverses, and the 2x2s.</li>
+      <li class="sh"><b>If shipped</b>The 2x2s suggest one program will not fit everyone. Independent people and people who avoid touch need a different way in.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- IDEATE -->
+<section class="stage" id="ideate">
+  <div class="wrap">
+    <span class="tape">Ideate</span>
+    <h2>7 questions, 105 ideas, 2 picks.</h2>
+    <p>We turned our POVs into seven How Might We questions. Each one turns a user's need into an open question ("How might we...?") that is easy to brainstorm on. Then we brain-dumped ideas under each question. Not every idea involves animals; some came straight from Pilgrim Place.</p>
+    <ul class="hmw" id="hmw"></ul>
+    <p>Then we sorted all 105 ideas into the class's three filters: Low Hanging Fruit, Delightful, and Groundbreaking. Team members starred their favorites.</p>
+
+    <div class="explorer">
+      <div class="exp-grid">
+        <div>
+          <div class="board" id="board" role="list" aria-label="104 ideas as colored tiles"></div>
+          <p class="small muted ui" style="margin-top:10px">Each tile is one idea. Hover or tap for the text. Ringed tiles were starred as team favorites. One idea is left out of this page, so 104 are shown.</p>
+        </div>
+        <aside class="exp-side">
+          <ul class="legend" id="legend"></ul>
+          <div>
+            <div class="pick" id="pick"><b>Pick a tile or a filter</b><span class="muted">Idea text appears here.</span></div>
+            <ul class="exp-list" id="explist" aria-live="polite"></ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <h3>How we chose</h3>
+    <p>Each of us marked our favorite ideas with stars. After voting, our three favorites were horse dancing shows (idea 19), cooking classes with dogs (idea 28), and bird watching trips with local schools and senior living homes (idea 104). We turned the two most feasible into prototypes: cooking classes with dogs became Dog Kitchen, and the bird watching trips became Bird Watching.</p>
+    <ul class="lens">
+      <li class="ev"><b>Evidence</b>7 How Might We questions. 105 ideas, each sorted into one of three filters (104 shown here). 7 starred; 3 favorites after voting.</li>
+      <li class="de"><b>Decision</b>Prototype the two most feasible of the three favorites.</li>
+      <li class="mi"><b>My part</b>Worked on the How Might We questions, brainstormed about a quarter of the 105 ideas, and helped sort and vote on the list.</li>
+      <li class="sh"><b>If shipped</b>The Low Hanging Fruit ideas are cheap to try first. Many need no animals at all.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROTOTYPE -->
+<section class="stage" id="prototype">
+  <div class="wrap">
+    <span class="tape">Prototype</span>
+    <h2>Two experience prototypes, both short-term.</h2>
+    <p>We took our two favorite and most feasible ideas and turned each into an experience prototype we could test with volunteers. Neither asks anyone to own an animal.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" aria-controls="tab-dk" id="t-dk" onclick="tab('dk')">Dog Kitchen</button>
+      <button role="tab" aria-selected="false" aria-controls="tab-bw" id="t-bw" onclick="tab('bw')">Bird Watching</button>
+    </div>
+
+    <div class="panel" id="tab-dk" role="tabpanel" aria-labelledby="t-dk"><span class="panel-title">Prototype 1: Dog Kitchen</span>
+      <p>A cooking class where people make food for shelter dogs, run with a local dog shelter. A chef helps with the cooking and an animal nutritionist teaches about nutrition. You do not need a dog, and you do not need to know how to cook. The dogs are up for adoption.</p>
+      <blockquote class="goal"><b>Goal:</b> "meet people, build a community, feel the comfort dogs bring without a long-term commitment, build a routine and sense of control over your life."</blockquote>
+      <figure class="fig"><button onclick="zoom('img/dog-kitchen.jpg','Dog Kitchen prototype set up for testing')"><img src="img/dog-kitchen.jpg" alt="Three team members standing behind two tables set with the Dog Kitchen prototype: a foil board with paper labels, colored trays, foil-covered dishes, and pipe cleaners. One holds a paper dog cutout" width="900" height="676"></button><figcaption>Dog Kitchen, set up for testing in the Hive.<span class="ui"> Tap to enlarge.</span></figcaption></figure>
+      <h3>The story behind it</h3>
+      <p>We ultimately centered one POV as our target user. Our story spine follows the Farm Caretaker POV: a high school student who moves to the US and finds the change hard. Volunteering at an animal shelter, on drop-in hours that fit his school schedule, gives him something hands-on outside school, and the staff and other volunteers become mentors and friends. Seeing that time with animals helps people connect, he starts a dog kitchen workshop where community members learn to cook for their own pets or make food for shelter dogs.</p>
+    </div>
+
+    <div class="panel" id="tab-bw" role="tabpanel" aria-labelledby="t-bw" hidden><span class="panel-title">Prototype 2: Bird Watching</span>
+      <p>A monthly bird watching trip open to the nearby community, coordinated with local senior living homes and schools with children of all ages. A guide who is an expert, or at least a bird lover, helps people find and learn about the birds. People can talk with others or take time to relax and be mindful.</p>
+      <blockquote class="goal"><b>Goal:</b> "to connect seemingly disparate members of the community in a safe space where they can connect and also relax in quiet company while learning about and watching birds."</blockquote>
+      <div class="flyers">
+        <figure><button onclick="zoom('img/bird-watching-roles.jpg','Bird Watching role-play')"><img src="img/bird-watching-roles.jpg" alt="Three team members outdoors wearing name tags reading Guide, 75-year-old senior, and 9th grader" width="900" height="676"></button><figcaption>Assigned roles for the first test.<span class="ui"> Tap to enlarge.</span></figcaption></figure>
+        <figure><button onclick="zoom('img/bird-watching-test.jpg','Bird Watching test on the Hive patio')"><img src="img/bird-watching-test.jpg" alt="Outdoors, one person holds up paper and pipe-cleaner birds near a tree while others point at them" width="900" height="676"></button><figcaption>Test 1 on the Hive patio.<span class="ui"> Tap to enlarge.</span></figcaption></figure>
+      </div>
+    </div>
+
+    <ul class="lens">
+      <li class="ev"><b>Evidence</b>Our three favorite ideas after voting; the two most feasible became prototypes.</li>
+      <li class="de"><b>Decision</b>Short-term by design: comfort and connection without owning an animal.</li>
+      <li class="mi"><b>My part</b>Worked on both prototypes and the story spine.</li>
+      <li class="sh"><b>If shipped</b>Both depend on partners (a shelter, senior homes, schools). Our next steps start there.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- TEST -->
+<section class="stage" id="test">
+  <div class="wrap">
+    <span class="tape">Test and iterate</span>
+    <h2>People wanted more structure to connect.</h2>
+
+    <div id="tab-tdk"><h3>Dog Kitchen: four students, then three runs at the expo</h3>
+      <div class="htl">
+        <div><b>Hypothesis</b>"We expected to find that participants would be able to connect with each other through our event."</div>
+        <div><b>Test</b>Studio 2 at the Hive, with four student participants who did not know each other; some had pets and some did not. A short introduction, then they met the shelter dog, picked out food for it, and fed the dogs. We looked for each participant to talk to all the others, and prompted them only lightly.</div>
+        <div><b>Learned</b>"We learned that participants were unsure if they were supposed to be focusing on the dogs or on each other."</div>
+      </div>
+      <p class="small muted ui" style="margin-top:14px">What testers told us. Open a row to see the change.</p>
+      <ul class="fb">
+        <li><details><summary>Provide more details: date, time, location, and frequency.</summary><div class="ch"><b>What we changed:</b> the class moved to a community space (library, community center, or gym) with portable stoves, every two weeks, Thursday to Sunday, in 1.5-hour sessions starting at 3pm.</div></details></li>
+        <li><details><summary>Are we focusing on dog-human connection or human-to-human connection?</summary><div class="ch"><b>What we changed:</b> we tell people up front that the event is a chance to meet people and connect. A shelter representative introduces the dogs and lets people know they are up for adoption.</div></details></li>
+        <li><details><summary>Facilitate more socialization.</summary><div class="ch"><b>What we changed:</b> participants pair up to cook, with "limited stove space" as the reason. The chef guides them through cooking instead of doing it for them. Light snacks for participants.</div></details></li>
+        <li><details><summary>Make our user more present in the demo.</summary><div class="ch"><b>What we changed:</b> a reception space where participants introduce themselves, where a team member performs our user.</div></details></li>
+      </ul>
+      <p><b>At the expo.</b> Dog Kitchen was our experience prototype at the final expo. We ran through it three times, which let us make small changes to improve it after each round.</p>
+      <figure class="fig"><button onclick="zoom('img/dog-kitchen-test.jpg','Dog Kitchen test in Studio 2')"><img src="img/dog-kitchen-test.jpg" alt="Classroom with people standing in a circle around two tables holding the Dog Kitchen prototype" width="900" height="676"></button><figcaption>Testing Dog Kitchen in Studio 2.<span class="ui"> Tap to enlarge.</span></figcaption></figure>
+    </div>
+
+    <div id="tab-tbw"><h3>Bird Watching: three tests with mixed age groups</h3>
+      <div class="htl">
+        <div><b>Hypothesis</b>"This bird watching trip would bring together people who normally wouldn't get to interact in a fun outdoor setting. We hoped that both groups would form meaningful connections."</div>
+        <div><b>Tests</b>On the Hive patio, with assigned roles for students and elder home residents, using binoculars to look at birds together. At Joshua Tree, with two participants in assigned roles (a senior and a high schooler), guided to find a spot, listen and observe, and talk freely. At a teammate's house, with four family members from different generations, who paired up to "observe" birds and talk through prompt questions.</div>
+        <div><b>Learned</b>"We have to give more structure to help users connect especially given the generational differences."</div>
+      </div>
+      <p style="margin-top:14px"><b>What testers told us</b></p>
+      <ul>
+        <li>How do we make it fun and engaging for both age groups? One tester said it might be boring.</li>
+        <li>How do we make it safe and comfortable for students and older adults to interact?</li>
+        <li>Specify the location and timing.</li>
+        <li>How does it build belonging, not only self-regulation? One tester saw it as a chance to meditate or do photography: "I would love to do Yoga while birding."</li>
+      </ul>
+      <p><b>What we changed</b></p>
+      <ul class="rules">
+        <li>An experienced guide leads each trip.</li>
+        <li>Bingo cards for people or groups to fill out, to make it more fun for kids.</li>
+        <li>All activities in pairs or small groups that mix students with elder home residents.</li>
+        <li>Conversation prompts, such as "would you rather" questions and asking for advice.</li>
+        <li>Urban trips of about 2 hours (after school) and hiking or forest trips of about 6 hours (field trips), for different schedules and physical abilities.</li>
+        <li>Each trip has a theme.</li>
+        <li>A bird and plant pamphlet or app for groups, which also helps with bingo.</li>
+      </ul>
+      <div class="flyers">
+        <figure><button onclick="zoom('img/joshua-tree-1.jpg','Bird Watching test at Joshua Tree')"><img src="img/joshua-tree-1.jpg" alt="Three people standing on boulders under a blue sky at Joshua Tree, one holding a camera" width="900" height="639"></button><figcaption>Testing at Joshua Tree.<span class="ui"> Tap to enlarge.</span></figcaption></figure>
+        <figure><button onclick="zoom('img/joshua-tree-2.jpg','Bird Watching test at Joshua Tree')"><img src="img/joshua-tree-2.jpg" alt="Three people talking and laughing among boulders at Joshua Tree" width="900" height="601"></button><figcaption>Free conversation during the test.<span class="ui"> Tap to enlarge.</span></figcaption></figure>
+      </div>
+    </div>
+
+    <ul class="lens">
+      <li class="ev"><b>Evidence</b>Dog Kitchen: 4 student testers, then three runs at the expo. Bird Watching: three tests (Hive patio, Joshua Tree, a teammate's house). Hypothesis, test, and lesson written down for each.</li>
+      <li class="de"><b>Decision</b>Add structure: pairs, a guide, set times and places, and a clear purpose.</li>
+      <li class="mi"><b>My part</b>Collected Dog Kitchen feedback; worked on testing both prototypes; presented Dog Kitchen at the expo.</li>
+      <li class="sh"><b>If shipped</b>Measure whether people come back and stay in touch, not only whether they show up once.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- HANDOFF -->
+<section class="stage" id="handoff">
+  <div class="wrap">
+    <span class="tape">What we hand to CARI</span>
+    <h2>What we learned, and what to test next.</h2>
+    <h3>Takeaways</h3>
+    <ul class="metrics">
+      <li><b>Animals can bring people together</b>Time with animals can build connection between people, not only between a person and an animal.</li>
+      <li><b>Caring for animals builds structure</b>It can build self-confidence and discipline, and give shape to a person's days.</li>
+      <li><b>Responsibility and meaning</b>Time with animals can give people a sense of responsibility, meaning, and connection.</li>
+      <li><b>Long-term benefits, short-term contact</b>Long-term contact with an animal is not necessarily needed for long-term benefits like structure, emotional regulation, and community connection.</li>
+    </ul>
+    <h3>Questions and next steps for CARI</h3>
+    <p class="small muted">Our recommendations for CARI's research starting in January 2027. These are next steps we suggest, not results we tested.</p>
+    <div class="tbl-wrap"><table>
+      <tr><th>How might we...</th><th>Next step</th></tr>
+      <tr><td>Build long-term relationships with community partners?</td><td>Ask animal shelters and rescue programs whether they want to partner; start volunteer programs or join existing ones.</td></tr>
+      <tr><td>Measure the long-term impact?</td><td>Survey participants: do they use the skills at home, come back for another workshop, return to volunteer at the shelter, or stay in touch with each other?</td></tr>
+      <tr><td>Open the program to a wider audience?</td><td>Assess how well it fits The Salvation Army's target audience and their needs.</td></tr>
+      <tr><td>Bring in expert knowledge on animal therapy?</td><td>Consult licensed animal therapy experts.</td></tr>
+      <tr><td>Lower the risks of contact with shelter dogs and wildlife?</td><td>Ask shelters about safety at public and child-focused events; ask wildlife experts how to keep people and urban wildlife safe from each other.</td></tr>
+    </table></div>
+    <h3>What our team learned</h3>
+    <ul>
+      <li>How to set a direction from a client's requests and target audience, while widening it with our own research and interviews.</li>
+      <li>How to fold several interviewees' needs into one more accessible program, even while centering one POV. Balancing a narrow scope against a wide one is something we want to keep working on.</li>
+      <li>To design for the whole network of relationships, using human-animal and human-human connection together instead of choosing one.</li>
+      <li>How to turn many insights and ideas into one clear story for The Salvation Army.</li>
+      <li>Running several tests and presentations showed us what users responded to and which ways of running the event worked better.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- REFLECTION -->
+<section class="stage" id="reflection">
+  <div class="wrap">
+    <span class="tape">What I took away</span>
+    <h2>Give people a reason to connect, then test it again.</h2>
+    <p>In our first Dog Kitchen test, people weren't sure whether to focus on the dogs or on each other. I learned that putting people together with animals isn't enough. The design has to tell them what the time together is for.</p>
+    <p>We made changes like pairing people up to cook, and running Dog Kitchen three times at the expo showed me how much small changes between rounds can improve an experience.</p>
+  </div>
+</section>
+
+<section class="stage" id="methods">
+  <div class="wrap">
+    <span class="tape">Methods</span>
+    <h2>What each method means.</h2>
+    <dl class="gloss">
+      <dt>AEIOU</dt><dd>An observation frame: activities, environments, interactions, objects, users.</dd>
+      <dt>Analogous research</dt><dd>Studying a different setting that shares a key feature with the problem.</dd>
+      <dt>Empathy interview</dt><dd>A long, open conversation that digs for stories and feelings rather than opinions.</dd>
+      <dt>Empathy map</dt><dd>Four quadrants (say, think, do, feel) to separate what we observed from what we inferred.</dd>
+      <dt>Point of view</dt><dd>A user, what they need, and the insight behind it.</dd>
+      <dt>Assumptions and inverses</dt><dd>Listing the assumptions inside a statement and flipping each one.</dd>
+      <dt>2x2</dt><dd>A grid with two axes, used to place people and spot groups.</dd>
+      <dt>How might we</dt><dd>A question that turns an insight into a prompt for ideas.</dd>
+      <dt>100 ideas</dt><dd>Deliberate over-generation, wild to realistic, before choosing.</dd>
+      <dt>Journey map</dt><dd>One person's experience over time, stage by stage.</dd>
+      <dt>Story spine</dt><dd>A story scaffold ("once upon a time, every day, but one day, because of that, until finally") used to tell a user's story.</dd>
+      <dt>Experience prototype</dt><dd>A staged version of a service that people walk through and react to.</dd>
+      <dt>Low-fidelity prototype</dt><dd>Something cheap and fast, built to test a concept, not to ship.</dd>
+    </dl>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="phlist">
+    <b>Sources.</b> Every fact and number on this page traces to the team's FigJam board, the team's written summary, or the project brief, or is my own account of my part in the work.
+  </div>
+</div>
+
+<section id="appendix" class="wrap">
+  <span class="tape">Appendix</span>
+  <h2>Our ideas, by number.</h2>
+  <p class="small muted">Filter in parentheses. * marks a team favorite. One idea is left out, so 104 are listed.</p>
+  <ol id="appendix-list"></ol>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <span><b>Leela Shankar</b></span>
+      <a href="mailto:leelap.shankar@gmail.com">leelap.shankar@gmail.com</a>
+      <a href="https://www.linkedin.com/in/leelashankar1" rel="noopener">linkedin.com/in/leelashankar1</a>
+      <a class="ui" href="Leela_Shankar_Human_Animal_Connection_Case_Study.pdf" download>Download the PDF</a>
+    </div>
+    <p class="small muted" style="margin-top:14px">Human-Centered Design (ENGR 180), Harvey Mudd College, Fall 2026. Team 2: Clementine, Fiona, Jolina, Leela. Project partners: The HIVE, The Salvation Army Orange County Center of Hope, CARI, City of Anaheim.</p>
+  </div>
+</footer>
+
+<dialog id="dlg"><button onclick="document.getElementById('dlg').close()">Close</button><img id="dlgimg" alt=""></dialog>
+
+<script>
+const CATS={L:{name:"Low Hanging Fruit"},D:{name:"Delightful"},G:{name:"Groundbreaking"}};
+const IDEAS=[{"n": 1, "c": "D", "t": "Gardening program/community garden", "s": 0}, {"n": 2, "c": "L", "t": "Ceramics", "s": 0}, {"n": 3, "c": "D", "t": "Botany program; bouquet making", "s": 0}, {"n": 4, "c": "L", "t": "Jewelry making", "s": 0}, {"n": 5, "c": "L", "t": "Knitting class", "s": 0}, {"n": 6, "c": "D", "t": "Program to become certified dog trainers, help train shelter dogs", "s": 0}, {"n": 7, "c": "D", "t": "Veterinary training programs", "s": 0}, {"n": 8, "c": "D", "t": "Farming programs; learning with farmers on livestock caretaking", "s": 0}, {"n": 9, "c": "D", "t": "Baking treats and delivering to shelters", "s": 0}, {"n": 10, "c": "G", "t": "Serpentarium volunteering/visits", "s": 0}, {"n": 11, "c": "L", "t": "Therapy with therapy dogs present", "s": 0}, {"n": 12, "c": "D", "t": "Mentorship programs with previous clients/with elders", "s": 0}, {"n": 13, "c": "G", "t": "Letter-writing (to future, self, to past self, penpalling to other shelters/recovery center)", "s": 0}, {"n": 14, "c": "L", "t": "Noon meal (inspired by Pilgrim Place) - with randomized seating assignments every day", "s": 0}, {"n": 15, "c": "D", "t": "Resident-Organized Activities (inspired by Pilgrim Place) - activities decided on by residents based on what they are interested in", "s": 0}, {"n": 16, "c": "D", "t": "Resident Governance (inspired by Pilgrim Place) - Residents meet monthly to decide on activities and initiatives to take place the next month. Allows residents to have a voice in decisions that impact them", "s": 0}, {"n": 17, "c": "D", "t": "Festival (inspired by Pilgrim Place) - A wider community is welcomed to join a market/festival where residents and community can connect. Festivals can raise money for residents to get back on their feet", "s": 0}, {"n": 18, "c": "D", "t": "Bringing animals to those who are in moments of extreme sadness", "s": 0}, {"n": 19, "c": "G", "t": "Horse-dancing shows: short and fun for horses, riders, and audience", "s": 2}, {"n": 20, "c": "L", "t": "People volunteer to give baths & groom dogs", "s": 0}, {"n": 21, "c": "D", "t": "Fundraiser for local animal shelter, animal hospital & zoos", "s": 0}, {"n": 22, "c": "G", "t": "Sheep Shearing Learning Program - partner with local farm", "s": 1}, {"n": 23, "c": "D", "t": "Virtual animal interactions", "s": 0}, {"n": 24, "c": "D", "t": "Nap time with dogs: bring in dogs when they are tired to join tired humans", "s": 0}, {"n": 25, "c": "D", "t": "Learn to care for horses class: partner with local ranch", "s": 0}, {"n": 26, "c": "G", "t": "Learn to Braid classes: on horse's hair!", "s": 0}, {"n": 27, "c": "D", "t": "Animal treat making classes", "s": 1}, {"n": 28, "c": "G", "t": "Cooking classes with dogs: learn to prepare wet dog food for them!", "s": 3}, {"n": 29, "c": "G", "t": "Music healing - sing with dogs", "s": 0}, {"n": 30, "c": "D", "t": "Pet owner meetups by animal, and further, even by breed", "s": 0}, {"n": 31, "c": "G", "t": "Adopt a shelter pet for a day/foster “parent” program", "s": 0}, {"n": 32, "c": "L", "t": "Shelter or farm volunteering 1 to 2 times per month", "s": 0}, {"n": 33, "c": "L", "t": "A peer support group for people going through similar transitions/changes to meet", "s": 0}, {"n": 34, "c": "L", "t": "Community walking club (every day at 9am)", "s": 0}, {"n": 35, "c": "L", "t": "Community compost program", "s": 0}, {"n": 36, "c": "G", "t": "Portable sound-proof tents that are set up for people to take time to themselves", "s": 0}, {"n": 37, "c": "G", "t": "Community riverbank camping site", "s": 0}, {"n": 38, "c": "D", "t": "Community run food-truck day", "s": 0}, {"n": 39, "c": "L", "t": "Book, audiobook, and/or graphic novel club!", "s": 0}, {"n": 40, "c": "D", "t": "Daily challenges with a competition - winner gets a reward", "s": 0}, {"n": 41, "c": "D", "t": "Personal trainers volunteer to make workout routines for people and train them for the first 3 workouts", "s": 0}, {"n": 42, "c": "D", "t": "Photography classes with access to a dark room", "s": 0}, {"n": 43, "c": "L", "t": "Have scheduled activities for every 1 to 2 hours everyday - give residents a schedule the night before", "s": 0}, {"n": 44, "c": "D", "t": "Mandatory meal times with same seating assignments every time - a pod program", "s": 0}, {"n": 45, "c": "D", "t": "Free support from a nutritionist", "s": 0}, {"n": 46, "c": "D", "t": "Residents enroll in high school/local community college classes", "s": 0}, {"n": 47, "c": "G", "t": "Shadow Another Person's Routine Day: follow someone around 1 day and learn new habits you may want to implement yourself", "s": 0}, {"n": 48, "c": "L", "t": "Dog walking club (every Saturday at 11am)", "s": 0}, {"n": 49, "c": "G", "t": "Free college that everyone must attend!", "s": 0}, {"n": 50, "c": "D", "t": "Local guide & orientation", "s": 0}, {"n": 51, "c": "D", "t": "Vocal lessons for screaming & yelling", "s": 0}, {"n": 52, "c": "D", "t": "Tea parties to drink calming tea & talk about feelings, with CATS", "s": 0}, {"n": 54, "c": "D", "t": "Online forum for new residents of a place to ask current residents questions", "s": 0}, {"n": 55, "c": "D", "t": "“How to get good sleep” classes", "s": 0}, {"n": 56, "c": "G", "t": "Home-stay program", "s": 0}, {"n": 57, "c": "L", "t": "Printed/online city guides", "s": 0}, {"n": 58, "c": "L", "t": "Free money", "s": 0}, {"n": 59, "c": "D", "t": "Community kitchen & group cooking", "s": 0}, {"n": 60, "c": "L", "t": "Free Counseling & Mentoring sessions", "s": 0}, {"n": 61, "c": "L", "t": "Sport watch parties or leagues", "s": 0}, {"n": 62, "c": "D", "t": "Free exercise dance classes (e.g. zumba, or any form of social dance)", "s": 0}, {"n": 63, "c": "D", "t": "Free audiobooks & podcasts about people experiencing changes", "s": 0}, {"n": 64, "c": "D", "t": "Group trips to stress & anger-relieving entertainment activities (e.g. smashing rooms)", "s": 0}, {"n": 65, "c": "D", "t": "Group morning coffee (fixed time & space)", "s": 0}, {"n": 66, "c": "L", "t": "Reflection journaling", "s": 0}, {"n": 67, "c": "G", "t": "Animal eco-fashion shows", "s": 0}, {"n": 68, "c": "G", "t": "Desktop pet discord group", "s": 0}, {"n": 69, "c": "G", "t": "Carnivore club (i.e. I love eating meat)", "s": 0}, {"n": 70, "c": "G", "t": "Animal-themed film-making", "s": 0}, {"n": 71, "c": "D", "t": "Animal allergy club", "s": 0}, {"n": 72, "c": "G", "t": "Animal toys craft group", "s": 0}, {"n": 73, "c": "G", "t": "“Things you know/don't know about animals” presentation nights", "s": 0}, {"n": 74, "c": "D", "t": "“How to turn your stories into scripts” writing workshops", "s": 0}, {"n": 75, "c": "D", "t": "Reptile club", "s": 0}, {"n": 76, "c": "G", "t": "“Why are we vegan/vegetarian” zine book making", "s": 0}, {"n": 77, "c": "L", "t": "Yoga and/or meditation classes", "s": 0}, {"n": 78, "c": "D", "t": "Animal paddle board time", "s": 0}, {"n": 79, "c": "G", "t": "Train residents in horse dancing and they can perform at events", "s": 0}, {"n": 80, "c": "D", "t": "Bring together different group therapy groups for petting zoo or dog meeting event", "s": 0}, {"n": 81, "c": "G", "t": "Pet walking parades (horses, dogs, and more)", "s": 0}, {"n": 82, "c": "G", "t": "App that matches people together based on their pets", "s": 0}, {"n": 83, "c": "G", "t": "Animal owner connect app: connecting a pet and their owner to another pet and owner that are compatible for a playdate", "s": 1}, {"n": 84, "c": "L", "t": "Library on the premises - people can study and hang out", "s": 0}, {"n": 85, "c": "L", "t": "Add bigger tables to dining room (more interaction)", "s": 0}, {"n": 86, "c": "D", "t": "Animal daycare", "s": 0}, {"n": 87, "c": "D", "t": "Virtual team gaming events", "s": 0}, {"n": 88, "c": "L", "t": "Cafe on premises - residents who want to can work and others can hang out there", "s": 0}, {"n": 89, "c": "D", "t": "Underwater house - quiet, tranquilizing space where individuals can observe marine creatures", "s": 0}, {"n": 90, "c": "L", "t": "Free community closet", "s": 0}, {"n": 91, "c": "G", "t": "Floatation tank session with an animal partner", "s": 1}, {"n": 92, "c": "G", "t": "Tree house of truth - a space for genuine conversations", "s": 0}, {"n": 93, "c": "D", "t": "Spiral biking route, where bikers will end at a central quad and talk to each other", "s": 0}, {"n": 94, "c": "G", "t": "Pet welfare - governmental funds for disadvantaged pet owners", "s": 0}, {"n": 95, "c": "G", "t": "Egg incubation caretaker", "s": 0}, {"n": 96, "c": "G", "t": "Animal childbirth assistant", "s": 0}, {"n": 97, "c": "L", "t": "Drop-in community activities", "s": 0}, {"n": 98, "c": "L", "t": "Animal documentary watch party", "s": 0}, {"n": 99, "c": "D", "t": "Free animal handling training for people", "s": 0}, {"n": 100, "c": "G", "t": "Animal sounds/language translator", "s": 0}, {"n": 101, "c": "D", "t": "Animal herding program", "s": 0}, {"n": 102, "c": "D", "t": "Cat-cafe style event (animals are there but not the main focus, activity)", "s": 0}, {"n": 103, "c": "L", "t": "Petting zoo", "s": 0}, {"n": 104, "c": "D", "t": "Bird watching trips - partnering with local schools and senior living homes", "s": 1}, {"n": 105, "c": "L", "t": "Finding stray cats and dogs to feed", "s": 0}];
+const HMWS=["How might we foster safe, ethical , reciprocal relationships between humans and animals when the relationship is short-term?", "How might we reduce the pressure of permanent ownership socially prescribed to meaningful animal-human connections?", "How might we create community spaces that foster connection and feel easily accessible?", "How might we use human-animal connection to connect people to a wider community?", "How might we use human-animal connection to foster human to human relationships?", "How might we create routines that offer stability and structure?", "How might we help people to adjust to big transitions in life?"];
+const PROTO={104:"became the Bird Watching prototype",28:"closest to Dog Kitchen [to confirm]"};
+function go(id){const e=document.getElementById(id);if(!e)return;const nav=document.querySelector('.bar');const off=(nav?nav.offsetHeight:0)+8;const y=e.getBoundingClientRect().top+window.scrollY-off;window.scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}
+const navBtns=[...document.querySelectorAll('.stages button')];const stageIds=['brief','empathize','define','ideate','prototype','test','handoff','reflection'];
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){const i=stageIds.indexOf(en.target.id);const k=i===7?6:i;navBtns.forEach((b,j)=>b.setAttribute('aria-current',String(j===k)));}});},{rootMargin:'-20% 0px -70% 0px'});stageIds.forEach(id=>{const el=document.getElementById(id);if(el)io.observe(el);});}
+function zoom(src,alt){const d=document.getElementById('dlg'),i=document.getElementById('dlgimg');i.src=src;i.alt=alt;d.showModal();}
+document.getElementById('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')e.target.close();});
+const star=i=>i.s?' '+'*'.repeat(i.s):'';
+(function(){const ol=document.getElementById('appendix-list');IDEAS.forEach(i=>{const li=document.createElement('li');li.value=i.n;li.textContent=i.t+star(i)+' ';const s=document.createElement('span');s.className='muted';s.textContent='('+CATS[i.c].name+')';li.appendChild(s);ol.appendChild(li);});})();
+const hmw=document.getElementById('hmw');HMWS.forEach(h=>{const li=document.createElement('li');li.style.setProperty('--sw','var(--tape)');li.textContent=h;hmw.appendChild(li);});
+const counts={};IDEAS.forEach(i=>counts[i.c]=(counts[i.c]||0)+1);
+const board=document.getElementById('board'),legend=document.getElementById('legend'),pick=document.getElementById('pick'),list=document.getElementById('explist');let active=null;
+IDEAS.forEach(i=>{const b=document.createElement('button');b.className='tile'+(i.s?' ring':'');b.style.setProperty('--sw',`var(--c-${i.c})`);b.setAttribute('role','listitem');b.setAttribute('aria-label',`Idea ${i.n}, ${CATS[i.c].name}: ${i.t}`);b.title=`${i.n}. ${i.t}`;b.innerHTML=`<small>${i.s?i.n:''}</small>`;b.addEventListener('click',()=>showIdea(i));b.addEventListener('mouseenter',()=>showIdea(i));board.appendChild(b);});
+function showIdea(i){pick.style.setProperty('--sw',`var(--c-${i.c})`);pick.innerHTML='';const b=document.createElement('b');b.textContent=`Idea ${i.n}${i.s?' (team favorite'+(PROTO[i.n]?', '+PROTO[i.n]:'')+')':''}`;pick.appendChild(b);pick.appendChild(document.createTextNode(i.t));const d=document.createElement('div');d.className='small muted';d.style.marginTop='4px';d.textContent=CATS[i.c].name;pick.appendChild(d);}
+const max=Math.max(...Object.values(counts));
+Object.keys(CATS).forEach(k=>{const li=document.createElement('li');const b=document.createElement('button');b.setAttribute('aria-pressed','false');b.style.setProperty('--sw',`var(--c-${k})`);b.innerHTML=`<i></i><span>${CATS[k].name}<div class="bar" style="width:${counts[k]/max*100}%"></div></span><em>${counts[k]}</em>`;b.addEventListener('click',()=>setCat(active===k?null:k));li.appendChild(b);legend.appendChild(li);});
+function setCat(k){active=k;legend.querySelectorAll('button').forEach((b,idx)=>b.setAttribute('aria-pressed',String(Object.keys(CATS)[idx]===k)));board.querySelectorAll('.tile').forEach((t,idx)=>t.classList.toggle('dim',k&&IDEAS[idx].c!==k));list.innerHTML='';if(k){IDEAS.filter(i=>i.c===k).forEach(i=>{const li=document.createElement('li');const b=document.createElement('b');b.textContent=i.n;li.appendChild(b);li.appendChild(document.createTextNode(i.t+star(i)));list.appendChild(li);});pick.style.setProperty('--sw',`var(--c-${k})`);pick.innerHTML=`<b>${CATS[k].name}</b>${counts[k]} ideas.`;}}
+document.querySelectorAll('.filters .chip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.filters .chip').forEach(x=>x.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed','true');const f=c.dataset.f;let n=0;document.querySelectorAll('#cards .card').forEach(card=>{const ok=f==='all'||card.dataset.tags.split(' ').includes(f);card.classList.toggle('hide',!ok);if(ok)n++;});document.getElementById('cardcount').textContent=`Showing ${n} of 7.`;}));
+document.querySelectorAll('.persona').forEach(p=>p.addEventListener('click',()=>{const on=p.getAttribute('aria-pressed')!=='true';document.querySelectorAll('.persona').forEach(x=>x.setAttribute('aria-pressed','false'));document.querySelectorAll('#quad span').forEach(s=>s.classList.remove('lit'));if(on){p.setAttribute('aria-pressed','true');const id=p.dataset.p;document.querySelectorAll('#quad span').forEach(s=>{if((s.dataset.p||'').split(' ').includes(id))s.classList.add('lit');});document.getElementById('quad').scrollIntoView({behavior:'smooth',block:'nearest'});}}));
+function tab2(k){['tdk','tbw'].forEach(x=>{document.getElementById('t-'+x).setAttribute('aria-selected',String(x===k));document.getElementById('tab-'+x).hidden=x!==k;});}
+function tab(k){['dk','bw'].forEach(x=>{document.getElementById('t-'+x).setAttribute('aria-selected',String(x===k));document.getElementById('tab-'+x).hidden=x!==k;});}
+</script>
+</body>
+</html>
