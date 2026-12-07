@@ -327,6 +327,14 @@ dialog button{position:fixed;top:12px;right:12px;background:#fff;color:#000;bord
 .grids figure{margin:0;background:var(--panel);padding:10px}
 .grids svg{width:100%;height:auto;display:block}
 .grids text{font:11px "Instrument Sans",sans-serif;fill:var(--mute)}
+
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;aspect-ratio:16/9;max-height:52vh}
+.duo .cell{position:relative;overflow:hidden;background:#F2F1EC;border:0;padding:0;margin:0;display:block;min-height:0}
+.duo button.cell{cursor:zoom-in}
+.duo img{width:100%;height:100%;object-fit:cover;display:block}
+.duo .lab{position:absolute;left:8px;top:8px;background:var(--tape);color:#fff;font:600 12px "Instrument Sans",sans-serif;padding:3px 8px}
+@media (max-width:600px){.duo{aspect-ratio:auto;max-height:none;grid-template-columns:1fr}.duo .cell{aspect-ratio:4/3}}
+@media print{.duo{max-height:none;height:70mm;aspect-ratio:auto}}
 .board-img{margin:0 0 48px}.board-img img{border:1px solid var(--rule)}
 @media print{.board-img img{max-height:150mm;width:auto;margin:0 auto}}
 .grids text.axl{font-weight:600;font-size:12px;fill:var(--ink)}
@@ -374,10 +382,17 @@ dialog button{position:fixed;top:12px;right:12px;background:#fff;color:#000;bord
 <header class="hero">
   <div class="wide" style="padding:0">
     <div class="frame">
-    <button style="border:0;padding:0;background:none;cursor:zoom-in;width:100%" onclick="zoom('img/assumptions-inverses.jpg','Assumptions and Inverses on the whiteboard')" aria-label="Enlarge the Assumptions and Inverses photo">
-      <img class="photo" src="img/assumptions-inverses.jpg" alt="Whiteboard with purple, green, and yellow sticky notes. A purple note at the top branches into notes reading ethical and reciprocal; other notes read visible, invisible, positive impacts, do animals want bonds with humans, translatable, measurable, and change over time" width="1100" height="865">
-    </button>
-    <p class="cap">Assumptions and Inverses: testing one of our POVs on the whiteboard.<span class="ui"> Tap to enlarge.</span></p>
+    <div class="duo">
+      <button class="cell" onclick="zoom('img/dog-kitchen.jpg','Dog Kitchen prototype at the expo')" aria-label="Enlarge the Dog Kitchen photo">
+        <img src="img/dog-kitchen.jpg" alt="Three team members standing behind two tables set with the Dog Kitchen prototype: a foil board with paper labels, colored trays, foil-covered dishes, and pipe cleaners. One holds a paper dog cutout" width="900" height="676">
+        <span class="lab">Prototype</span>
+      </button>
+      <div class="cell">
+        <img src="img/figjam-board-crop.jpg" alt="Our team's FigJam board, zoomed out and blurred: colored sticky notes, photos, and frames from background research, observations, the empathy map, POVs, 2x2s, and ideas to prototypes and testing" width="1100" height="742">
+        <span class="lab">Explore</span>
+      </div>
+    </div>
+    <p class="cap">Dog Kitchen, the experience prototype we presented at the expo, and the FigJam board behind it. Board text is blurred to protect interviewees' privacy.<span class="ui"> Tap the photo to enlarge.</span></p>
     </div>
   </div>
   <div class="wrap band">
@@ -411,10 +426,6 @@ dialog button{position:fixed;top:12px;right:12px;background:#fff;color:#000;bord
     <div><b>What we made</b><p>Two experience prototypes, each tested with volunteers and revised: Dog Kitchen, a cooking class that makes food for shelter dogs, and Bird Watching, guided trips that mix students and seniors. We presented Dog Kitchen at the final expo.</p></div>
     <div><b>Biggest lesson</b><p>People need a clear reason to connect, and testing small changes again and again is what makes an experience work.</p></div>
   </div>
-  <figure class="fig board-img">
-    <img src="img/figjam-board.jpg" alt="Overview of the team's FigJam board, zoomed out: colored sticky notes, photos, and frames arranged from background research and observations at top left, through the empathy map, POVs, 2x2s, and ideas, to prototypes, testing, and conclusions at the bottom" width="1100" height="1017">
-    <figcaption>Our team's FigJam board, from research to testing and conclusions. Text is blurred to protect interviewees' privacy.</figcaption>
-  </figure>
 </div>
 
 <!-- BRIEF -->
